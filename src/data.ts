@@ -143,6 +143,18 @@ export const projects: Project[] = [
     href: "https://github.com/sertugser/fig-lms",
   },
   {
+    name: "Flower Classifier",
+    role: {
+      en: "My project · private repository",
+      tr: "Kendi projem · özel repo",
+    },
+    desc: {
+      en: "Recognizes 102 flower species, for a course competition scored on accuracy, CPU speed and model size. I distilled large teachers (DINOv2, BioCLIP 2, ConvNeXt) into an 8.5 MB EfficientNet-B0 that reaches 99% top-1 on the Oxford 102 test set at about 12 ms per image on CPU.",
+      tr: "Doğruluk, CPU hızı ve model boyutuyla puanlanan bir ders yarışması için 102 çiçek türünü tanıyan bir model. Büyük öğretmen modellerden (DINOv2, BioCLIP 2, ConvNeXt) knowledge distillation ile 8,5 MB'lık bir EfficientNet-B0 eğittim; Oxford 102 testinde %99 top-1 doğruluğa, CPU'da görüntü başına yaklaşık 12 ms'ye ulaşıyor.",
+    },
+    tags: ["PyTorch", "Knowledge Distillation", "DINOv2", "EfficientNet", "TorchScript"],
+  },
+  {
     name: "OmniSpeech",
     role: {
       en: "My project · team of five",
