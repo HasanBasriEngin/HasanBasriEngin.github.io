@@ -9,7 +9,10 @@ export interface Project {
   name: string;
   desc: Bilingual;
   tags: string[];
-  href: string;
+  // Leave out for private repositories: the card is then shown without a link.
+  href?: string;
+  // Short context line under the title, e.g. team size and contribution.
+  role?: Bilingual;
   demo?: string;
 }
 
@@ -21,20 +24,20 @@ export const profile = {
   // or point this at a URL. Falls back to initials if it fails to load.
   avatar: "/avatar.png",
   role: {
-    en: "Software Engineering student — Cybersecurity & Software Development",
-    tr: "Yazılım Mühendisliği öğrencisi — Siber Güvenlik ve Yazılım Geliştirme",
+    en: "Software Engineering student — AI & Machine Learning",
+    tr: "Yazılım Mühendisliği öğrencisi — Yapay Zeka ve Makine Öğrenmesi",
   } satisfies Bilingual,
   university: {
     en: "Ankara Science University · 4th year",
     tr: "Ankara Bilim Üniversitesi · 4. sınıf",
   } satisfies Bilingual,
   focus: {
-    en: "SOC · Blue Team",
-    tr: "SOC · Blue Team",
+    en: "AI · ML · Cybersecurity",
+    tr: "YZ · ML · Siber Güvenlik",
   } satisfies Bilingual,
   bio: {
-    en: "A software engineering student working in cybersecurity, mainly on the SOC side. I also build full-stack applications end to end, from backend services and APIs to the frontend layer. I am currently preparing for the HTB Certified Defensive Security Analyst (CDSA) and CCNA certifications.",
-    tr: "Siber güvenlikle ilgilenen bir yazılım mühendisliği öğrencisiyim; özellikle SOC tarafına odaklanıyorum. Aynı zamanda hem sunucu (API) hem de arayüz tarafında uçtan uca web uygulamaları geliştiriyorum. Şu anda HTB Certified Defensive Security Analyst (CDSA) ve CCNA sertifikaları için çalışıyorum.",
+    en: "A software engineering student focused on AI and machine learning: deep learning, speech and audio models, and LLM-powered applications. I take models from training and evaluation all the way into working full-stack products. On the side I work on cybersecurity, mainly blue team and SOC, and I am preparing for the HTB CDSA and CCNA certifications.",
+    tr: "Yapay zeka ve makine öğrenmesine odaklanan bir yazılım mühendisliği öğrencisiyim: derin öğrenme, ses ve konuşma modelleri, LLM tabanlı uygulamalar. Modelleri eğitip değerlendirmekten çalışan tam yığın ürünlere dönüştürmeye kadar uçtan uca geliştiriyorum. Yan alan olarak siber güvenlikle, özellikle blue team ve SOC tarafıyla ilgileniyorum; HTB CDSA ve CCNA sertifikalarına hazırlanıyorum.",
   } satisfies Bilingual,
 };
 
@@ -73,10 +76,117 @@ export const socials = [
   },
 ];
 
-// First 3 are the featured / current projects, shown at the top.
+// Shown in this order: team projects first, then my own projects.
 export const projects: Project[] = [
   {
+    name: "Student Information System (OBS)",
+    role: {
+      en: "Team project · 91 commits · 16 merged PRs",
+      tr: "Ekip projesi · 91 commit · 16 birleştirilmiş PR",
+    },
+    desc: {
+      en: "Ankara Science University's student information system, built by a team of six. I worked on course registration, academic term activation and the security pipeline: gitleaks secret scanning and automated security validation.",
+      tr: "Ankara Bilim Üniversitesi için altı kişilik bir ekiple geliştirdiğimiz öğrenci bilgi sistemi. Ders kaydı, akademik dönem aktivasyonu ve güvenlik hattı üzerinde çalıştım: gitleaks ile gizli anahtar taraması ve otomatik güvenlik doğrulaması.",
+    },
+    tags: [".NET 10", "C#", "React", "PostgreSQL", "gitleaks"],
+    href: "https://github.com/sertugser/abu-sis",
+  },
+  {
+    name: "Voice Translation Meeting Assistant",
+    role: {
+      en: "Team project · 148 commits · private repository",
+      tr: "Ekip projesi · 148 commit · özel repo",
+    },
+    desc: {
+      en: "A local-first meeting assistant that captures microphone and browser-tab audio, shows live transcription and translation, and saves transcripts and meeting notes.",
+      tr: "Mikrofon ve tarayıcı sekmesi sesini yakalayıp canlı transkripsiyon ve çeviri gösteren, toplantı dökümünü ve notlarını kaydeden yerel öncelikli bir toplantı asistanı.",
+    },
+    tags: ["TypeScript", "Node.js", "Speech Recognition", "Machine Translation"],
+  },
+  {
+    name: "SupportDesk AI",
+    role: {
+      en: "Team project · 13 merged PRs",
+      tr: "Ekip projesi · 13 birleştirilmiş PR",
+    },
+    desc: {
+      en: "A multi-business AI customer support assistant. I built the multi-provider LLM client (Claude, Gemini, OpenRouter, self-hosted), the chat API with conversation logging and the business admin panel.",
+      tr: "Birden çok işletmeye hizmet veren yapay zeka destekli müşteri destek asistanı. Çok sağlayıcılı LLM istemcisini (Claude, Gemini, OpenRouter, kendi sunucu), konuşma kaydı tutan sohbet API'sini ve işletme panelini geliştirdim.",
+    },
+    tags: ["Python", "LLM", "Claude", "Gemini", "OpenRouter"],
+    href: "https://github.com/sertugser/supportdesk-ai",
+  },
+  {
+    name: "GenApp .NET",
+    role: {
+      en: "Team project · 11 merged PRs",
+      tr: "Ekip projesi · 11 birleştirilmiş PR",
+    },
+    desc: {
+      en: "Test-driven modernization of IBM's CICS General Insurance Application from COBOL to ASP.NET Core. I analysed and rebuilt the home, commercial and life policy operations and moved the sample data to PostgreSQL.",
+      tr: "IBM'in CICS Genel Sigorta Uygulamasının COBOL'dan ASP.NET Core'a test güdümlü modernizasyonu. Konut, ticari ve hayat sigortası poliçe işlemlerini analiz edip yeniden yazdım, örnek verileri PostgreSQL'e taşıdım.",
+    },
+    tags: ["C#", "ASP.NET Core", "COBOL", "PostgreSQL"],
+    href: "https://github.com/sertugser/genapp-dotnet",
+  },
+  {
+    name: "Fig LMS",
+    role: {
+      en: "Team project · 5 merged PRs",
+      tr: "Ekip projesi · 5 birleştirilmiş PR",
+    },
+    desc: {
+      en: "AI-assisted modernization of selected Moodle subsystems. I wrote the security KPI baseline, extracted Moodle's login and role rules, ran load tests against Moodle and redesigned the frontend.",
+      tr: "Moodle'ın seçili alt sistemlerinin yapay zeka destekli modernizasyonu. Güvenlik KPI temelini yazdım, Moodle'ın giriş ve rol kurallarını çıkardım, Moodle ile yük testleri yaptım ve arayüzü yeniden tasarladım.",
+    },
+    tags: ["Java", "TypeScript", "Load Testing", "Security"],
+    href: "https://github.com/sertugser/fig-lms",
+  },
+  {
+    name: "OmniSpeech",
+    role: {
+      en: "My project · team of five",
+      tr: "Kendi projem · beş kişilik ekip",
+    },
+    desc: {
+      en: "A hybrid DSP and deep-learning desktop app for speech transformation: emotion conversion, voice cloning, gender and age morphing, and singing voice synthesis.",
+      tr: "DSP ve derin öğrenmeyi birleştiren bir ses dönüştürme masaüstü uygulaması: duygu aktarımı, ses klonlama, cinsiyet ve yaş değiştirme, şarkı sesi sentezi.",
+    },
+    tags: ["PyTorch", "Transformers", "librosa", "ONNX Runtime", "FastAPI", "Tauri"],
+    href: "https://github.com/HasanBasriEngin/OmniSpeech-A-Hybrid-DSP-Voice-Transformation",
+  },
+  {
+    name: "Automated Assessment Website",
+    role: {
+      en: "My project · team of four",
+      tr: "Kendi projem · dört kişilik ekip",
+    },
+    desc: {
+      en: "An AI-powered English learning platform with writing analysis, speaking assessment and quiz generation, using several LLM providers with automatic failover.",
+      tr: "Yazma analizi, konuşma değerlendirmesi ve quiz üretimi yapan yapay zeka destekli bir İngilizce öğrenme platformu; birden çok LLM sağlayıcısını otomatik yedeklemeyle kullanır.",
+    },
+    tags: ["Gemini", "Groq", "React", "TypeScript", "Node.js"],
+    href: "https://github.com/HasanBasriEngin/Automated-Assessment-Website",
+  },
+  {
+    name: "Screen Share Privacy Guard",
+    role: {
+      en: "My project",
+      tr: "Kendi projem",
+    },
+    desc: {
+      en: "A Chrome extension that detects and blurs personal data while you share your screen: card numbers (Luhn-validated), national IDs, IBANs, phone numbers, addresses and secrets.",
+      tr: "Ekran paylaşırken kişisel verileri bulup bulanıklaştıran bir Chrome eklentisi: kart numaraları (Luhn doğrulamalı), TC kimlik, IBAN, telefon, adres ve gizli anahtarlar.",
+    },
+    tags: ["JavaScript", "Chrome Extension", "Privacy"],
+    href: "https://github.com/HasanBasriEngin/screen-share-privacy-guard",
+  },
+  {
     name: "PrintShop",
+    role: {
+      en: "My project · live at bulut3dbaski.com",
+      tr: "Kendi projem · bulut3dbaski.com'da yayında",
+    },
     desc: {
       en: "A fully featured e-commerce site built for selling 3D-printed products, with payment infrastructure, a database layer and Google authentication.",
       tr: "3D baskı ürünlerinin satışı için geliştirilmiş, tam işlevli bir e-ticaret sitesi; ödeme altyapısı, veritabanı ve Google Auth bağlantılarını içerir.",
@@ -84,54 +194,31 @@ export const projects: Project[] = [
     tags: ["React", "TypeScript", "Supabase", "Tailwind CSS"],
     href: "https://github.com/HasanBasriEngin/printshop-ecommerce-web-site",
   },
-  {
-    name: "OmniSpeech",
-    desc: {
-      en: "A DSP and deep-learning program for speech transformation — emotion conversion, voice cloning and gender/age morphing.",
-      tr: "DSP ve derin öğrenmeyi birlikte kullanan bir ses dönüştürme programı: duygu aktarımı, ses klonlama, cinsiyet ve yaş değiştirme.",
-    },
-    tags: ["Python", "PyTorch", "DSP", "Deep Learning"],
-    href: "https://github.com/HasanBasriEngin/OmniSpeech-A-Hybrid-DSP-Voice-Transformation",
-  },
-  {
-    name: "Automated Assessment Website",
-    desc: {
-      en: "An AI-based feedback system for English language learning that evaluates learner submissions and returns automated, targeted feedback.",
-      tr: "İngilizce öğrenimi için yapay zeka tabanlı bir geri bildirim sistemi; öğrencilerin çalışmalarını değerlendirip otomatik ve ayrıntılı geri bildirim veriyor.",
-    },
-    tags: ["TypeScript", "React", "Node.js", "Gemini 2.5 Flash", "Groq API"],
-    href: "https://github.com/HasanBasriEngin/Automated-Assessment-Website",
-  },
-  {
-    name: "Travel Planner",
-    desc: {
-      en: "A Java Swing travel planner built around classic design patterns — Singleton, Strategy, Iterator, Observer and Decorator.",
-      tr: "Klasik tasarım kalıplarıyla geliştirilmiş bir Java Swing seyahat planlayıcısı — Singleton, Strategy, Iterator, Observer ve Decorator.",
-    },
-    tags: ["Java", "Swing", "Design Patterns"],
-    href: "https://github.com/HasanBasriEngin/travel-planner",
-  },
 ];
 
 export const skillGroups: { title: Bilingual; items: string[] }[] = [
   {
-    title: { en: "Languages", tr: "Diller" },
-    items: ["C#", "C++", "Java", "Python", "JavaScript", "TypeScript", "PHP", "SQL"],
+    title: { en: "Machine Learning", tr: "Makine Öğrenmesi" },
+    items: ["PyTorch", "TensorFlow", "scikit-learn", "Hugging Face Transformers", "ONNX Runtime", "NumPy", "Pandas", "SciPy", "Jupyter"],
   },
   {
-    title: { en: "Web & App", tr: "Web & Uygulama" },
-    items: [".NET", "Node.js", "Next.js", "React", "Tailwind CSS", "Vite"],
+    title: { en: "Speech, Vision & LLMs", tr: "Ses, Görüntü ve LLM" },
+    items: ["librosa", "Speech Recognition", "Voice Conversion", "OpenCV", "Knowledge Distillation", "Quantization", "Claude API", "Gemini API", "Groq", "OpenRouter"],
+  },
+  {
+    title: { en: "Languages", tr: "Diller" },
+    items: ["Python", "TypeScript", "JavaScript", "C#", "Java", "C++", "SQL"],
+  },
+  {
+    title: { en: "Backend & Web", tr: "Backend ve Web" },
+    items: ["FastAPI", ".NET", "Node.js", "React", "Next.js", "Tailwind CSS", "Vite", "Streamlit"],
   },
   {
     title: { en: "Security", tr: "Güvenlik" },
-    items: ["Kali Linux", "Wireshark", "Burp Suite", "Metasploit", "OWASP"],
-  },
-  {
-    title: { en: "Data & ML", tr: "Veri & ML" },
-    items: ["NumPy", "Pandas", "PyTorch", "TensorFlow", "scikit-learn", "SciPy"],
+    items: ["Kali Linux", "Wireshark", "Burp Suite", "Metasploit", "OWASP", "gitleaks"],
   },
   {
     title: { en: "Infra & Tools", tr: "Altyapı & Araçlar" },
-    items: ["Linux", "Git", "GitLab", "VMware", "PostgreSQL", "SQL Server", "Firebase", "Supabase", "Apache", "Vercel", "Raspberry Pi"],
+    items: ["Linux", "Git", "GitHub Actions", "VMware", "PostgreSQL", "SQL Server", "Supabase", "Firebase", "Vercel", "Raspberry Pi"],
   },
 ];

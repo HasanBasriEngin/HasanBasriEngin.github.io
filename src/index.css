@@ -525,6 +525,20 @@ img {
   transform: translate(2px, -2px);
 }
 
+/* No link (private repository): keep the card still on hover. */
+.project-static:hover {
+  border-color: var(--border);
+  background: var(--bg-elev);
+  transform: none;
+}
+
+.project-role {
+  margin-top: 4px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--text-dim);
+}
+
 .project-desc {
   margin-top: 7px;
   font-size: 14px;

@@ -168,18 +168,14 @@ export default function App() {
           </Reveal>
 
           <div className="projects">
-            {projects.map((p, i) => (
-              <Reveal key={p.name} delay={i * 0.06}>
-                <a
-                  className="project"
-                  href={p.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
+            {projects.map((p, i) => {
+              const body = (
+                <>
                   <div className="project-head">
                     <span className="project-title">{p.name}</span>
-                    <ArrowIcon className="project-arrow" />
+                    {p.href && <ArrowIcon className="project-arrow" />}
                   </div>
+                  {p.role && <p className="project-role">{p.role[lang]}</p>}
                   <p className="project-desc">{p.desc[lang]}</p>
                   <div className="tags">
                     {p.tags.map((tag) => (
@@ -188,9 +184,26 @@ export default function App() {
                       </span>
                     ))}
                   </div>
-                </a>
-              </Reveal>
-            ))}
+                </>
+              );
+              return (
+                <Reveal key={p.name} delay={i * 0.06}>
+                  {p.href ? (
+                    <a
+                      className="project"
+                      href={p.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {body}
+                    </a>
+                  ) : (
+                    // Private repository: same card, no link.
+                    <div className="project project-static">{body}</div>
+                  )}
+                </Reveal>
+              );
+            })}
 
             <Reveal delay={0.05}>
               <a
